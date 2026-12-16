@@ -98,6 +98,11 @@ public final class ConfigBus {
                             }
                             break;
                         }
+                        case Protocol.ACTION_PDF_INDEX_REQ: {
+                            io.github.ariinyume.morimod.hook.PdfPageCache
+                                    .onIndexRequested(appCtx);
+                            break;
+                        }
                         case Protocol.ACTION_HOST_PING: {
                             Intent pong = new Intent(Protocol.ACTION_HOST_PONG);
                             pong.putExtra(Protocol.EXTRA_TAG, Protocol.TAG_HOST);
@@ -123,6 +128,7 @@ public final class ConfigBus {
         IntentFilter f = new IntentFilter();
         f.addAction(Protocol.ACTION_CONFIG_CHANGED);
         f.addAction(Protocol.ACTION_HOST_PING);
+        f.addAction(Protocol.ACTION_PDF_INDEX_REQ);
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 appCtx.registerReceiver(r, f, Context.RECEIVER_EXPORTED);
@@ -255,10 +261,16 @@ public final class ConfigBus {
         sendToHost(ctx, new Intent(Protocol.ACTION_HOST_PING));
     }
 
+    /** 设置页请求宿主广播一份最新的 PDF 页图缓存索引。 */
+    public static void requestPdfIndex(Context ctx) {
+        sendToHost(ctx, new Intent(Protocol.ACTION_PDF_INDEX_REQ));
+    }
+
     private static void sendToHost(Context ctx, Intent i) {
         if (ctx == null) return;
         try {
-            i.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES);
+            // FOREGROUND：宿主在后台被冻结时仍尽快投递（清除缓存 / 请求索引要即时生效）
+            i.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES | Intent.FLAG_RECEIVER_FOREGROUND);
             Intent explicit = new Intent(i);
             explicit.setPackage(Protocol.HOST_PKG);
             ctx.sendBroadcast(explicit);

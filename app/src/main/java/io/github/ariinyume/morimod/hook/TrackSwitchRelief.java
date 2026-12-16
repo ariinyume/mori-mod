@@ -11,7 +11,7 @@ import io.github.libxposed.api.XposedInterface;
 /**
  * 播放页曲名、作品名跑马灯保持不动（v0.1.105 / v0.1.122 加固）。
  *
- * <p>2.23.0 真机层级（PLK110，1272×2772）上这两条是同一结构，只是高度和透明度不同：
+ * <p>2.23.0 真机层级（1272×2772）上这两条是同一结构，只是高度和透明度不同：
  * <pre>
  * RNCMaskedView 1153×81
  *   ReactViewGroup 3018×81          ← setTranslationX，曲名（两份 ReactTextView 首尾相接）

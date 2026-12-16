@@ -15,7 +15,7 @@ package io.github.ariinyume.morimod.config;
 public final class Protocol {
 
     /** 契约版本。只在新增/废弃 action 时 +1。 */
-    public static final int PROTOCOL_VERSION = 5;
+    public static final int PROTOCOL_VERSION = 6;
 
     /** action 统一前缀，跟 applicationId 同源。 */
     public static final String ACTION_PREFIX = "io.github.ariinyume.morimod.action.";
@@ -33,6 +33,8 @@ public final class Protocol {
     public static final String ACTION_DIAG_RESP = ACTION_PREFIX + "DIAG_RESP";
     /** 清空诊断日志。 */
     public static final String ACTION_DIAG_CLEAR = ACTION_PREFIX + "DIAG_CLEAR";
+    /** 设置页请求宿主重新广播 PDF 页图缓存索引。 */
+    public static final String ACTION_PDF_INDEX_REQ = ACTION_PREFIX + "PDF_INDEX_REQ";
 
     // ── 宿主 → 设置页 ──────────────────────────────────────────────────
     /**
@@ -81,6 +83,9 @@ public final class Protocol {
      */
     public static final String ACTION_HOST_ALIVE = ACTION_PREFIX + "HOST_ALIVE";
 
+    /** 宿主 → 设置页：PDF 页图缓存索引（JSON）。 */
+    public static final String ACTION_PDF_INDEX = ACTION_PREFIX + "PDF_INDEX";
+
     // ── EXTRA key ───────────────────────────────────────────────────────
     public static final String EXTRA_BUILD = "build";
     public static final String EXTRA_TAG = "tag";
@@ -105,6 +110,8 @@ public final class Protocol {
      * 缺省 / 未探测到时视为 false；设置页据此闸 F5。
      */
     public static final String EXTRA_HOST_LOGGED_IN = "host_logged_in";
+    /** PDF 页图缓存索引 JSON（workno → 每本 PDF → 页图名）。 */
+    public static final String EXTRA_PDF_INDEX = "pdf_index";
 
     /** EXTRA_TAG 取值：宿主。 */
     public static final String TAG_HOST = "host";
@@ -121,7 +128,7 @@ public final class Protocol {
                 ACTION_CONFIG_CHANGED, ACTION_HOST_PING, ACTION_HOST_PONG,
                 ACTION_DIAG_REQ, ACTION_DIAG_RESP, ACTION_DIAG_CLEAR,
                 ACTION_CONFIG_REQ, ACTION_ASSET_REQ, ACTION_ASSET_CHUNK,
-                ACTION_HOST_ALIVE,
+                ACTION_HOST_ALIVE, ACTION_PDF_INDEX, ACTION_PDF_INDEX_REQ,
         };
         java.util.Set<String> seen = new java.util.HashSet<>();
         for (String a : actions) {
@@ -136,7 +143,8 @@ public final class Protocol {
                 EXTRA_BUILD, EXTRA_TAG, EXTRA_HOST_ALIVE, EXTRA_CONFIG_JSON,
                 EXTRA_TRIGGER_SUMMARY, EXTRA_DIAG_TEXT,
                 EXTRA_ASSET_REL, EXTRA_ASSET_RID, EXTRA_ASSET_SEQ, EXTRA_ASSET_N,
-                EXTRA_ASSET_DATA, EXTRA_ALIVE_TS,
+                EXTRA_ASSET_DATA, EXTRA_ALIVE_TS, EXTRA_HOST_LOGGED_IN,
+                EXTRA_PDF_INDEX,
         };
         seen.clear();
         for (String e : extras) {

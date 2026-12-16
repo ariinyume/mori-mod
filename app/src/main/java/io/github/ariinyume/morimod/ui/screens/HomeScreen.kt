@@ -30,6 +30,7 @@ import androidx.compose.material.icons.rounded.DoNotDisturbOn
 import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Error
 import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Subtitles
@@ -179,10 +180,10 @@ internal fun HomeScreen(
         item { SectionHeader(S.SEC_OPTIMIZE) }
         item {
             ConnectedItems(
-                count = 3,
+                count = 4,
                 modifier = Modifier.padding(horizontal = Space.ScreenH),
             ) { i ->
-                val shape = connectedItemShape(i, 3)
+                val shape = connectedItemShape(i, 4)
                 when (i) {
                     0 -> MoriListItem(
                         icon = Icons.Rounded.Bolt,
@@ -203,11 +204,18 @@ internal fun HomeScreen(
                         onClick = { onNavigate(Dest.SUBTITLE) },
                         showChevron = true,
                     )
-                    else -> MoriListItem(
+                    2 -> MoriListItem(
                         icon = Icons.AutoMirrored.Rounded.ReceiptLong,
                         title = S.ITEM_LAYOUT,
                         shape = shape,
                         onClick = { onNavigate(Dest.LAYOUT) },
+                        showChevron = true,
+                    )
+                    else -> MoriListItem(
+                        icon = Icons.Rounded.PictureAsPdf,
+                        title = S.ITEM_PDF_CACHE,
+                        shape = shape,
+                        onClick = { onNavigate(Dest.PDFCACHE) },
                         showChevron = true,
                     )
                 }

@@ -13,6 +13,7 @@ import io.github.ariinyume.morimod.hook.FeatureF2;
 import io.github.ariinyume.morimod.hook.FeatureF4;
 import io.github.ariinyume.morimod.hook.FeatureF5;
 import io.github.ariinyume.morimod.hook.FeatureF6;
+import io.github.ariinyume.morimod.hook.PdfPageCache;
 import io.github.ariinyume.morimod.hook.TrackSwitchRelief;
 import io.github.ariinyume.morimod.util.AppEnv;
 import io.github.ariinyume.morimod.util.BuildInfo;
@@ -188,6 +189,8 @@ public class MoriModModule extends XposedModule {
         installSafely("F5", () -> FeatureF5.install(cl));
         // ★ v0.2.8：播放页宿主字幕字号（优化功能「字幕大小」）
         installSafely("F6", () -> FeatureF6.install(cl));
+        // ★ v0.2.12：PDF 页图离线缓存（实验性原型）
+        installSafely("PDFCACHE", () -> PdfPageCache.install(cl));
         // ★ v0.1.99：切歌卡顿优化（实验性）总开关的落点。
         //   v0.1.105：开关打开后，播放页曲名和作品名两条跑马灯保持不动。
         //   开关关着时 setTranslationX 上没有 hook。

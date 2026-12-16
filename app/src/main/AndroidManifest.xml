@@ -131,6 +131,7 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="io.github.ariinyume.morimod.action.HOST_ALIVE" />
+                <action android:name="io.github.ariinyume.morimod.action.PDF_INDEX" />
             </intent-filter>
         </receiver>
 

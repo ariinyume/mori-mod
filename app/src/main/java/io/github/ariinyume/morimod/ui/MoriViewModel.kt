@@ -359,6 +359,34 @@ class MoriViewModel(app: Application) : AndroidViewModel(app) {
         if (persist()) toast = S.TOAST_SAVED
     }
 
+    /** PDF 页图离线缓存（实验性）开关。 */
+    fun setPdfCache(v: Boolean) {
+        adoptDiskIfNewer()
+        if (config.pdfCache == v) return
+        config.pdfCache = v
+        config.clamp()
+        if (persist()) toast = S.TOAST_SAVED
+    }
+
+    /** 「已联网」假状态开关（默认关）：钩 NetInfo 让宿主在断网时也认为已联网。 */
+    fun setPdfNetSpoof(v: Boolean) {
+        adoptDiskIfNewer()
+        if (config.pdfNetSpoof == v) return
+        config.pdfNetSpoof = v
+        config.clamp()
+        if (persist()) toast = S.TOAST_SAVED
+    }
+
+    /** 清除单本 PDF 的页图缓存（宿主看 pdfClearSeq 变化执行，完成后广播新索引）。 */
+    fun clearPdfCache(key: String) {
+        adoptDiskIfNewer()
+        if (key.isNullOrEmpty()) return
+        config.pdfClearKey = key
+        config.pdfClearSeq = maxOf(System.currentTimeMillis(), config.pdfClearSeq + 1)
+        config.clamp()
+        if (persist()) toast = S.PDF_CACHE_QUEUED
+    }
+
     /** 字幕调整总开关。 */
     fun setF6Enabled(v: Boolean) {
         adoptDiskIfNewer()

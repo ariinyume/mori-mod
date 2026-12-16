@@ -243,6 +243,29 @@ public final class MoriConfig {
     public boolean perfSwitch = false;
 
     /**
+     * PDF 页图离线缓存（v0.2.12 原型）。
+     *
+     * <p>宿主 2.26.1 的 PDF 只从 CDN 拉「优化页图」且不落盘；打开后插件把
+     * {@code optimized/<pageHash>.jpg} 原样存进宿主自己的 {@code files/dlsitesound/}，
+     * 下次启动宿主就会按「已下载」直接读本地。只覆盖页图（907×1280 位图），不是原 PDF。
+     */
+    public boolean pdfCache = false;
+
+    /**
+     * 「已联网」假状态（v0.2.13，实验性）。
+     *
+     * <p>开启后钩住宿主 NetInfo 模块，让它始终返回已联网；这样宿主在完全断网时
+     * 不会因为 {@code isOfflineNow()} 弹出「内容未下载，如需查看请连接网络」，
+     * 而是继续走本地已缓存的 PDF 页图。默认关（关闭时不影响宿主网络状态判断）。
+     */
+    public boolean pdfNetSpoof = false;
+
+    /** 设置页下发的「清除单本 PDF 页图」指令：目标 key = workno|pdfHash；空 = 无命令。 */
+    public String pdfClearKey = "";
+    /** 清除指令序号（时间戳），宿主只看比上次更大的 seq，避免冷启动重放旧指令。 */
+    public long pdfClearSeq = 0L;
+
+    /**
      * 字幕调整总开关（v0.2.10）。关 = 字号/背景透明均不生效。
      */
     public boolean f6Enabled = false;
@@ -330,6 +353,10 @@ public final class MoriConfig {
             c.f5Modules.add(n);
         }
         c.perfSwitch = perfSwitch;
+        c.pdfCache = pdfCache;
+        c.pdfNetSpoof = pdfNetSpoof;
+        c.pdfClearKey = pdfClearKey;
+        c.pdfClearSeq = pdfClearSeq;
         c.f6Enabled = f6Enabled;
         c.f6SubtitleScale = f6SubtitleScale;
         c.f6SubtitleBgTransparent = f6SubtitleBgTransparent;
@@ -373,6 +400,7 @@ public final class MoriConfig {
         if (f2PageAlpha < 0) f2PageAlpha = 0;
         if (f2PageAlpha > 100) f2PageAlpha = 100;
         if (f2HomeBg == null) f2HomeBg = "";
+        if (pdfClearKey == null) pdfClearKey = "";
         // ── F2：两种壁纸来源互斥 + 旧字段一律失效（v0.1.10）──────────────
         //   ① f2Transparent 已废弃（它的实现是「把宿主背景清成透明」，真机表现是
         //      整屏发白）。这里只做无效化，**不推导** f2DesktopWall ——
@@ -495,6 +523,10 @@ public final class MoriConfig {
             }
             o.put("f5Modules", f5);
             o.put("perfSwitch", perfSwitch);
+            o.put("pdfCache", pdfCache);
+            o.put("pdfNetSpoof", pdfNetSpoof);
+            o.put("pdfClearKey", pdfClearKey);
+            o.put("pdfClearSeq", pdfClearSeq);
             o.put("f6Enabled", f6Enabled);
             o.put("f6SubtitleScale", f6SubtitleScale);
             o.put("f6SubtitleBgTransparent", f6SubtitleBgTransparent);
@@ -574,6 +606,10 @@ public final class MoriConfig {
                 }
             }
             c.perfSwitch = o.optBoolean("perfSwitch", false);
+            c.pdfCache = o.optBoolean("pdfCache", false);
+            c.pdfNetSpoof = o.optBoolean("pdfNetSpoof", false);
+            c.pdfClearKey = o.optString("pdfClearKey", "");
+            c.pdfClearSeq = o.optLong("pdfClearSeq", 0L);
             c.f6Enabled = o.optBoolean("f6Enabled", false);
             c.f6SubtitleScale = (float) o.optDouble("f6SubtitleScale", 1.0);
             c.f6SubtitleBgTransparent = o.optBoolean("f6SubtitleBgTransparent", false);
@@ -645,6 +681,8 @@ public final class MoriConfig {
                 + "/" + f6SubtitleScale + (f6SubtitleBgTransparent ? "/bgClear" : "")
                 + " lang=" + lang + " hideIcon=" + hideLauncherIcon
                 + " perf=" + perfSwitch
+                + " pdfCache=" + pdfCache
+                + ",netSpoof=" + pdfNetSpoof
                 + " media=" + mediaPool.size() + " names=" + namePool.size();
     }
 }

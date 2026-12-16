@@ -38,9 +38,24 @@ public final class HostStatusReceiver extends BroadcastReceiver {
     /** 宿主登录壳：1 = 已登录，0 = 未登录 / 访客。 */
     public static final String K_LOGGED_IN = "host_logged_in";
 
+    /** 宿主广播的 PDF 页图缓存索引 JSON。 */
+    public static final String K_PDF_INDEX = "pdf_index_json";
+
     @Override
     public void onReceive(Context context, Intent intent) {
         if (context == null || intent == null) return;
+        if (Protocol.ACTION_PDF_INDEX.equals(intent.getAction())) {
+            try {
+                String json = intent.getStringExtra(Protocol.EXTRA_PDF_INDEX);
+                if (json != null) {
+                    Context app = context.getApplicationContext() != null
+                            ? context.getApplicationContext() : context;
+                    XPrefs.putString(app, PREFS, K_PDF_INDEX, json);
+                }
+            } catch (Throwable ignored) {
+            }
+            return;
+        }
         if (!Protocol.ACTION_HOST_ALIVE.equals(intent.getAction())) return;
         try {
             long ts = intent.getLongExtra(Protocol.EXTRA_ALIVE_TS, 0L);

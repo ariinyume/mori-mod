@@ -73,6 +73,20 @@ internal abstract class MoriStrings {
     abstract val ITEM_SUBTITLE_SIZE_SUM: String
     abstract val ITEM_SUBTITLE_BG_CLEAR: String
     abstract val ITEM_SUBTITLE_BG_CLEAR_SUM: String
+    /** 优化功能入口：PDF 页图离线缓存（实验性）。 */
+    abstract val ITEM_PDF_CACHE: String
+    abstract val ITEM_PDF_CACHE_SUM: String
+    abstract val PDF_CACHE_EMPTY: String
+    abstract val PDF_CACHE_DELETE: String
+    abstract val PDF_CACHE_PAGES_UNIT: String
+    abstract val PDF_CACHE_QUEUED: String
+    abstract val PDF_NET_SPOOF: String
+    abstract val PDF_NET_SPOOF_SUM: String
+    abstract val PDF_CACHE_MANAGE: String
+    abstract val PDF_CACHE_SEARCH_HINT: String
+    abstract val PDF_CACHE_NO_MATCH: String
+    abstract val PDF_CACHE_BACK: String
+    abstract val PDF_CACHE_FILES_UNIT: String
     abstract val ITEM_HIDE_ICON: String
     abstract val ITEM_DEBUG_LOG: String
     abstract val ITEM_DEBUG_LOG_SUM: String
@@ -284,6 +298,19 @@ internal object ZhCn : MoriStrings() {
     override val ITEM_SUBTITLE_SIZE_SUM = "播放页宿主字幕字号，范围 ×1.0–1.5"
     override val ITEM_SUBTITLE_BG_CLEAR = "字幕背景透明"
     override val ITEM_SUBTITLE_BG_CLEAR_SUM = "打开后字幕条底色透明；关闭则保留紫/强调色底"
+    override val ITEM_PDF_CACHE = "PDF 页图离线缓存"
+    override val ITEM_PDF_CACHE_SUM = "实验性。打开的 PDF 页图缓存到本地，重启后可离线阅读（仍是页图）"
+    override val PDF_CACHE_EMPTY = "还没有缓存任何 PDF 页图"
+    override val PDF_CACHE_DELETE = "删除"
+    override val PDF_CACHE_PAGES_UNIT = "页"
+    override val PDF_CACHE_QUEUED = "已提交删除，回到宿主应用后生效"
+    override val PDF_NET_SPOOF = "「已联网」假状态"
+    override val PDF_NET_SPOOF_SUM = "开启后宿主始终认为设备已联网，完全断网时仍可打开已缓存的 PDF 页图。副作用：离线提示不再显示，接口仍会尝试联网。"
+    override val PDF_CACHE_MANAGE = "缓存管理"
+    override val PDF_CACHE_SEARCH_HINT = "输入完整 RJ 号筛选"
+    override val PDF_CACHE_NO_MATCH = "没有该 RJ 号的缓存"
+    override val PDF_CACHE_BACK = "返回 RJ 列表"
+    override val PDF_CACHE_FILES_UNIT = "本 PDF"
     override val ITEM_HIDE_ICON = "隐藏模块桌面图标"
     override val ITEM_DEBUG_LOG = "调试日志"
     override val ITEM_DEBUG_LOG_SUM = "默认关闭，打开后写入 LSPosed 日志"
@@ -465,6 +492,19 @@ internal object ZhTw : MoriStrings() {
     override val ITEM_SUBTITLE_SIZE_SUM = "播放頁宿主字幕字號，範圍 ×1.0–1.5"
     override val ITEM_SUBTITLE_BG_CLEAR = "字幕背景透明"
     override val ITEM_SUBTITLE_BG_CLEAR_SUM = "開啟後字幕條底色透明；關閉則保留紫／強調色底"
+    override val ITEM_PDF_CACHE = "PDF 頁圖離線快取"
+    override val ITEM_PDF_CACHE_SUM = "實驗性。開啟過的 PDF 頁圖快取到本地，重啟後可離線閱讀（仍是頁圖）"
+    override val PDF_CACHE_EMPTY = "還沒有快取任何 PDF 頁圖"
+    override val PDF_CACHE_DELETE = "刪除"
+    override val PDF_CACHE_PAGES_UNIT = "頁"
+    override val PDF_CACHE_QUEUED = "已提交刪除，回到宿主應用後生效"
+    override val PDF_NET_SPOOF = "「已連網」假狀態"
+    override val PDF_NET_SPOOF_SUM = "開啟後宿主始終認為裝置已連網，完全斷網時仍可開啟已快取的 PDF 頁圖。副作用：離線提示不再顯示，介面仍會嘗試連網。"
+    override val PDF_CACHE_MANAGE = "快取管理"
+    override val PDF_CACHE_SEARCH_HINT = "輸入完整 RJ 號篩選"
+    override val PDF_CACHE_NO_MATCH = "沒有該 RJ 號的快取"
+    override val PDF_CACHE_BACK = "返回 RJ 列表"
+    override val PDF_CACHE_FILES_UNIT = "本 PDF"
     override val ITEM_HIDE_ICON = "隱藏模組桌面圖示"
     override val ITEM_DEBUG_LOG = "除錯日誌"
     override val ITEM_DEBUG_LOG_SUM = "預設關閉，開啟後寫入 LSPosed 日誌"
@@ -646,6 +686,19 @@ internal object En : MoriStrings() {
     override val ITEM_SUBTITLE_SIZE_SUM = "Host player subtitle scale, ×1.0–1.5"
     override val ITEM_SUBTITLE_BG_CLEAR = "Transparent subtitle background"
     override val ITEM_SUBTITLE_BG_CLEAR_SUM = "On: clear the bar behind subtitles. Off: keep purple/accent bar"
+    override val ITEM_PDF_CACHE = "Cache PDF page images"
+    override val ITEM_PDF_CACHE_SUM = "Experimental. Saved page images from PDFs you open; readable offline after restart (still page images)"
+    override val PDF_CACHE_EMPTY = "No cached PDF pages yet"
+    override val PDF_CACHE_DELETE = "Delete"
+    override val PDF_CACHE_PAGES_UNIT = "pages"
+    override val PDF_CACHE_QUEUED = "Delete queued — applies when you return to the host app"
+    override val PDF_NET_SPOOF = "\"Connected\" spoof"
+    override val PDF_NET_SPOOF_SUM = "When on, the host always thinks the device is online, so cached PDF pages still open with no network. Side effect: offline banners disappear and requests still retry."
+    override val PDF_CACHE_MANAGE = "Cache management"
+    override val PDF_CACHE_SEARCH_HINT = "Enter full RJ code to filter"
+    override val PDF_CACHE_NO_MATCH = "No cache for this RJ code"
+    override val PDF_CACHE_BACK = "Back to RJ list"
+    override val PDF_CACHE_FILES_UNIT = "PDFs"
     override val ITEM_HIDE_ICON = "Hide launcher icon"
     override val ITEM_DEBUG_LOG = "Debug log"
     override val ITEM_DEBUG_LOG_SUM = "Off by default; writes to the LSPosed log"
@@ -827,6 +880,19 @@ internal object Ja : MoriStrings() {
     override val ITEM_SUBTITLE_SIZE_SUM = "再生画面の字幕倍率、×1.0–1.5"
     override val ITEM_SUBTITLE_BG_CLEAR = "字幕背景を透明に"
     override val ITEM_SUBTITLE_BG_CLEAR_SUM = "オンで字幕バーの地色を消す。オフで紫／アクセント色の地を残す"
+    override val ITEM_PDF_CACHE = "PDF ページ画像のオフラインキャッシュ"
+    override val ITEM_PDF_CACHE_SUM = "実験的。開いた PDF のページ画像を保存し、再起動後にオフライン閲覧可能（画像のまま）"
+    override val PDF_CACHE_EMPTY = "キャッシュされた PDF ページ画像はまだありません"
+    override val PDF_CACHE_DELETE = "削除"
+    override val PDF_CACHE_PAGES_UNIT = "ページ"
+    override val PDF_CACHE_QUEUED = "削除を予約しました。ホストアプリに戻ると反映されます"
+    override val PDF_NET_SPOOF = "「接続済み」偽ステータス"
+    override val PDF_NET_SPOOF_SUM = "オンにすると宿主は常に接続済みと認識し、完全オフラインでもキャッシュ済み PDF ページ画像を開けます。副作用：オフライン表示が出ず、通信は再試行され続けます。"
+    override val PDF_CACHE_MANAGE = "キャッシュ管理"
+    override val PDF_CACHE_SEARCH_HINT = "完全な RJ 番号を入力して絞り込み"
+    override val PDF_CACHE_NO_MATCH = "この RJ 番号のキャッシュはありません"
+    override val PDF_CACHE_BACK = "RJ 一覧に戻る"
+    override val PDF_CACHE_FILES_UNIT = "PDF"
     override val ITEM_HIDE_ICON = "ランチャーアイコンを非表示"
     override val ITEM_DEBUG_LOG = "デバッグログ"
     override val ITEM_DEBUG_LOG_SUM = "既定オフ。LSPosedログに出力"
@@ -1009,6 +1075,19 @@ internal object Ko : MoriStrings() {
     override val ITEM_SUBTITLE_SIZE_SUM = "재생 화면 자막 배율, ×1.0–1.5"
     override val ITEM_SUBTITLE_BG_CLEAR = "자막 배경 투명"
     override val ITEM_SUBTITLE_BG_CLEAR_SUM = "켜면 자막 바 배경이 투명해지고, 끄면 보라/강조색 배경을 유지합니다"
+    override val ITEM_PDF_CACHE = "PDF 페이지 이미지 오프라인 캐시"
+    override val ITEM_PDF_CACHE_SUM = "실험적. 열어 본 PDF 페이지 이미지를 저장해 재시작 후 오프라인으로 읽기 (이미지 그대로)"
+    override val PDF_CACHE_EMPTY = "캐시된 PDF 페이지 이미지가 아직 없습니다"
+    override val PDF_CACHE_DELETE = "삭제"
+    override val PDF_CACHE_PAGES_UNIT = "페이지"
+    override val PDF_CACHE_QUEUED = "삭제를 예약했습니다. 호스트 앱으로 돌아가면 적용됩니다"
+    override val PDF_NET_SPOOF = "\"연결됨\" 가짜 상태"
+    override val PDF_NET_SPOOF_SUM = "켜면 호스트가 항상 온라인으로 인식해 완전히 오프라인일 때도 캐시된 PDF 페이지 이미지를 열 수 있습니다. 부작용: 오프라인 안내가 표시되지 않고 요청을 계속 재시도합니다."
+    override val PDF_CACHE_MANAGE = "캐시 관리"
+    override val PDF_CACHE_SEARCH_HINT = "전체 RJ 번호를 입력해 필터링"
+    override val PDF_CACHE_NO_MATCH = "해당 RJ 번호의 캐시가 없습니다"
+    override val PDF_CACHE_BACK = "RJ 목록으로"
+    override val PDF_CACHE_FILES_UNIT = "PDF"
     override val ITEM_HIDE_ICON = "런처 아이콘 숨기기"
     override val ITEM_DEBUG_LOG = "디버그 로그"
     override val ITEM_DEBUG_LOG_SUM = "기본 꺼짐. LSPosed 로그에 기록"
